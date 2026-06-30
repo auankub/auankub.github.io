@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เริ่มต้นเรียนรู้วิธีการว่ายน้ำอย่างถูกวิธี</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --bg-color: #f0f7fa;
+            --primary-blue: #7bc4e4;
+            --dark-blue: #4a7c59; /* ปรับทนให้เข้ากับความนุ่มนวล */
+            --text-dark: #3a4f66;
+            --card-bg: #ffffff;
+            --accent-blue: #e1f1f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Anuphan', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- Header Section --- */
+        header {
+            background: linear-gradient(135deg, #ffffff 0%, #d4ebf5 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 3px solid #ffffff;
+            box-shadow: 0 4px 20px rgba(123, 196, 228, 0.15);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #2c5270;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #60809a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* --- JS Interactive: Step Navigator --- */
+        .step-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            color: #7a98b3;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary-blue);
+            color: white;
+            box-shadow: 0 4px 10px rgba(123, 196, 228, 0.4);
+        }
+
+        /* --- Content Cards Section --- */
+        .steps-wrapper {
+            position: relative;
+        }
+
+        .step-content {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(165, 203, 221, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: none; /* ซ่อนไว้ก่อน ให้ JS จัดการเปิด */
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-num {
+            display: inline-block;
+            background-color: var(--accent-blue);
+            color: #3b7fa0;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .step-content h2 {
+            font-size: 1.8rem;
+            color: #2c5270;
+            margin-bottom: 20px;
+        }
+
+        .step-content ul {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+
+        .step-content li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        .step-content li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+        }
+
+        /* --- Tips Box --- */
+        .tips-box {
+            background-color: var(--accent-blue);
+            border-left: 4px solid var(--primary-blue);
+            padding: 20px;
+            border-radius: 0 16px 16px 0;
+            margin-top: 25px;
+        }
+
+        .tips-box h4 {
+            color: #2c5270;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9cb1c4;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .step-content { padding: 25px; }
+            .step-nav { justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>คู่มือการฝึกว่ายน้ำเบื้องต้น</h1>
+        <p>ก้าวข้ามความกลัว สู่การเคลื่อนไหวที่สมดุลและผ่อนคลายในผืนน้ำสีฟ้า</p>
+    </header>
+
+    <div class="container">
+        
+        <nav class="step-nav" id="stepNav">
+            <button class="nav-btn active" onclick="showStep(1)">1. ปรับตัวกับน้ำ</button>
+            <button class="nav-btn" onclick="showStep(2)">2. การฝึกลอยตัว</button>
+            <button class="nav-btn" onclick="showStep(3)">3. การเตะขา</button>
+            <button class="nav-btn" onclick="showStep(4)">4. การจังหวะหายใจ</button>
+        </nav>
+
+        <div class="steps-wrapper">
+            
+            <section class="step-content active" id="step-1">
+                <span class="step-num">ขั้นตอนที่ 1</span>
+                <h2>การสร้างความคุ้นเคยและปรับตัวกับน้ำ</h2>
+                <p>เริ่มต้นจากการสร้างความเชื่อมั่นและลดความกังวลเมื่อต้องลงไปอยู่ในสระน้ำ</p>
+                <ul>
+                    <li><strong>เดินรอบสระ:</strong> เริ่มต้นด้วยการเดินในระดับน้ำลึกประมาณหน้าอก เพื่อให้ร่างกายชินกับแรงดันน้ำ</li>
+                    <li><strong>การฝึกเป่าลม (Bobbing):</strong> ย่อตัวลงให้หน้าจมน้ำชั่วครู่แล้วเป่าลมออกทางปาก/จมูก (เกิดฟองอากาศ) จากนั้นโผล่ขึ้นมาฮุบอากาศ</li>
+                    <li><strong>ฝึกลืมตาในน้ำ:</strong> สวมแว่นตาว่ายน้ำแล้วลองมองใต้น้ำ เพื่อลดความกลัวและสร้างความเคยชิน</li>
+                </ul>
+                <div class="tips-box">
+                    <h4>💡 ข้อแนะนำสำหรับผู้เริ่มต้น</h4>
+                    <p>อย่ากลั้นหายใจขณะที่หน้าจมน้ำ ให้ผ่อนลมหายใจออกยาวๆ เสมอเพื่อป้องกันการสำลัก</p>
+                </div>
+            </section>
+
+            <section class="step-content" id="step-2">
+                <span class="step-num">ขั้นตอนที่ 2</span>
+                <h2>เทคนิคการลอยตัว (Floating)</h2>
+                <p>พื้นฐานที่สำคัญที่สุดของการว่ายน้ำ คือการปล่อยให้แรงพยุงของน้ำทำงานอย่างเต็มที่</p>
+                <ul>
+                    <li><strong>การลอยตัวแบบคว่ำ (Prone Float):</strong> เหยียดแขนไปข้างหน้า ก้มหน้ามองพื้นสระ ปล่อยตัวตามสบาย ขาจะค่อยๆ ลอยขึ้นมาเอง</li>
+                    <li><strong>การลอยตัวแบบหงาย (Supine Float):</strong> เอนศีรษะไปด้านหลังให้หูจมน้ำ ยืดหน้าอกและดันสะโพกขึ้น มองท้องฟ้าเพื่อช่วยให้ลอยตัวได้ง่ายขึ้น</li>
+                    <li><strong>การผ่อนคลายกล้ามเนื้อ:</strong> ห้ามเกร็ง! ความเครียดและความเกร็งจะทำให้ร่างกายหนาแน่นขึนและจมน้ำได้ง่าย</li>
+                </ul>
+                <div class="tips-box">
+                    <h4>💡 ข้อแนะนำสำหรับผู้เริ่มต้น</h4>
+                    <p>หากรู้สึกว่าขาเริ่มจม ให้ลองสูดลมหายใจเข้าลึกๆ เก็บไว้ในปอด ปอดที่เต็มไปด้วยลมจะทำหน้าที่เหมือนชูชีพธรรมชาติ</p>
+                </div>
+            </section>
+
+            <section class="step-content" id="step-3">
+                <span class="step-num">ขั้นตอนที่ 3</span>
+                <h2>การเตะขาและสร้างแรงขับเคลื่อน</h2>
+                <p>การเตะขาที่ถูกวิธีจะช่วยให้ลำตัวขนานกับผิวน้ำและเคลื่อนที่ไปข้างหน้าอย่างมั่นคง</p>
+                <ul>
+                    <li><strong>การสะบัดจากสะโพก:</strong> ส่งแรงเตะมาจากข้อต่อสะโพก ไม่ใช่การงอหัวเข่าเตะขึนลง</li>
+                    <li><strong>ปลายเท้าพลิ้วไหว:</strong> ปล่อยข้อเท้าให้ผ่อนคลายและเหยียดตึงเล็กน้อยคล้ายตีนกบ (Flutter kick)</li>
+                    <li><strong>จังหวะที่สม่ำเสมอ:</strong> เตะขาสลับขึ้นลงซ้ายขวาอย่างนุ่มนวลและต่อเนื่อง ไม่จำเป็นต้องตีน้ำแรงจนกระเซ็นมากเกินไป</li>
+                </ul>
+                <div class="tips-box">
+                    <h4>💡 ข้อแนะนำสำหรับผู้เริ่มต้น</h4>
+                    <p>สามารถเกาะขอบสระหรือใช้โฟมว่ายน้ำ (Kickboard) เพื่อฝึกเฉพาะช่วงขาก่อนสลับไปฝึกท่าเต็ม</p>
+                </div>
+            </section>
+
+            <section class="step-content" id="step-4">
+                <span class="step-num">ขั้นตอนที่ 4</span>
+                <h2>การควบคุมจังหวะการหายใจ (Breathing Rhythm)</h2>
+                <p>หัวใจของการว่ายน้ำได้ระยะทางไกลคือการประสานจังหวะฮุบอากาศอย่างเป็นธรรมชาติ</p>
+                <ul>
+                    <li><strong>เป่าลมใต้น้ำ หายใจบนบก:</strong> กฎเหล็กคือปล่อยลมออกทางจมูก/ปากเมื่อหน้าอยู่ใต้น้ำ และสูดอากาศเข้าทางปากเมื่อหน้าพ้นน้ำ</li>
+                    <li><strong>การตะแคงหน้า (สำหรับท่าฟรีสไตล์):</strong> หมุนศีรษะไปด้านข้างช้าๆ ตามจังหวะการวาดแขน โดยให้หูข้างหนึ่งยังแนบอยู่กับน้ำ</li>
+                    <li><strong>ฝึกฝนจนเป็นอัตโนมัติ:</strong> ฝึกจังหวะนี้ซ้ำๆ บนขอบสระจนกระทั่งร่างกายจำความรู้สึกผ่อนคลายนี้ได้</li>
+                </ul>
+                <div class="tips-box">
+                    <h4>💡 ข้อแนะนำสำหรับผู้เริ่มต้น</h4>
+                    <p>อย่าเงยหน้าขึ้นมาตรงๆ เพราะจะทำให้ช่วงสะโพกและขาจมน้ำ ให้ใช้วิธี "ตะแคงหน้า" เสมอ</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 คู่มือการเรียนว่ายน้ำออนไลน์ • ออกแบบด้วยความใส่ใจในทุกย่างก้าว</p>
+    </footer>
+
+    <script>
+        function showStep(stepNumber) {
+            // 1. ซ่อนเนื้อหาทุกขั้นตอนก่อน
+            const contents = document.querySelectorAll('.step-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // 2. เอาคลาส active ออกจากปุ่มนำทางทั้งหมด
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // 3. แสดงเนื้อหาขั้นที่เลือก
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+
+            // 4. ไฮไลต์ปุ่มที่ถูกกด
+            // เลือกปุ่มตามลำดับ Index (stepNumber - 1)
+            buttons[stepNumber - 1].classList.add('active');
+        }
+    </script>
+</body>
+</html>
